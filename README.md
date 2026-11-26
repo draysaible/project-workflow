@@ -1,6 +1,6 @@
 # project-workflow
 
-Two agent skills that keep project files in order, whichever AI agent you work with.
+Two agent skills that keep project files in order, for **Claude Code and Codex**. Both agents share the same skills and the same project files, so you can switch between them mid-project and pick up exactly where the other one left off.
 
 - **`new-project`** sets up a new project with a fixed set of starter files: one place for rules, decisions, research, unfinished work and verified facts.
 - **`project-files`** keeps every revision as you work: each stretch of work gets a dated session folder, chosen finals are saved as numbered versions, and `Finals/CURRENT.md` always tells you which file is the latest.
@@ -11,8 +11,8 @@ Built for architecture and design studio work (Rhino, AutoCAD, Photoshop files),
 
 ```
 My Project/
-├── AGENTS.md          rules, read by the agent in every session
-├── CLAUDE.md          just "@AGENTS.md", so Claude reads the same rules
+├── AGENTS.md          rules, read by Codex (and Claude) in every session
+├── CLAUDE.md          just "@AGENTS.md", so Claude Code reads the same rules
 ├── notes.md           project brief, decisions, open questions
 ├── backlog.md         unfinished work only
 ├── const.md           fixed, verified facts (scale, site data, deadline…)
@@ -51,21 +51,50 @@ Safety rules built into the scripts:
 
 ## Install
 
-### Claude Code (plugin)
+One installer sets the skills up for **both Claude Code and Codex**. Both agents read the same `SKILL.md` files, so they follow the same workflow in the same project.
+
+### Windows (PowerShell)
+
+```powershell
+git clone https://github.com/draysaible/project-workflow.git
+cd project-workflow
+powershell -ExecutionPolicy Bypass -File .\install.ps1
+```
+
+### macOS / Linux
+
+```sh
+git clone https://github.com/draysaible/project-workflow.git
+cd project-workflow
+sh install.sh
+```
+
+No git? Click **Code → Download ZIP** on this page, unzip it, and run the same installer inside the unzipped folder.
+
+The installer copies `skills/new-project` and `skills/project-files` to:
+
+| Agent | Folder |
+| --- | --- |
+| Claude Code | `~/.claude/skills/` |
+| Codex | `~/.agents/skills/` |
+
+Then start a new Claude Code or Codex session.
+
+| Option | Windows | macOS / Linux |
+| --- | --- | --- |
+| Update to a newer version (`git pull` first) | `-Update` | `--update` |
+| Only one agent | `-Only claude` or `-Only codex` | `--only claude` or `--only codex` |
+
+The installer never touches other skills. Skills that are already installed are skipped unless you pass the update option.
+
+### Claude Code plugin (alternative, Claude Code only)
 
 ```
 /plugin marketplace add draysaible/project-workflow
 /plugin install project-workflow@project-workflow
 ```
 
-Update later with `/plugin marketplace update project-workflow`.
-
-### Claude Code (manual) or Codex
-
-Copy the two folders inside `skills/` into your skills folder:
-
-- Claude Code: `~/.claude/skills/`
-- Codex: `~/.agents/skills/`
+Update later with `/plugin marketplace update project-workflow`. Use either the plugin or the installer for Claude Code, not both, or the skills will show up twice.
 
 ### Claude.ai
 
