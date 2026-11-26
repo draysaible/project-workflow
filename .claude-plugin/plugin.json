@@ -1,0 +1,10 @@
+{
+  "name": "project-workflow",
+  "version": "1.0.0",
+  "description": "Start projects with a consistent set of files and keep every revision organized: dated session folders for work in progress, versioned finals, and a CURRENT.md that always points to the latest final.",
+  "author": {
+    "name": "draysaible"
+  },
+  "license": "MIT",
+  "keywords": ["project", "files", "versioning", "workflow", "architecture"]
+}

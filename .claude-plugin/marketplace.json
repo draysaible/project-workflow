@@ -1,0 +1,13 @@
+{
+  "name": "project-workflow",
+  "owner": {
+    "name": "draysaible"
+  },
+  "plugins": [
+    {
+      "name": "project-workflow",
+      "source": "./",
+      "description": "Start projects with a consistent set of files and keep every revision organized in dated session folders and versioned finals."
+    }
+  ]
+}
